@@ -31,10 +31,10 @@ defmodule JourDash.Trip.Graph do
   alias JourDash.Trip.Computations
   alias JourDash.Trip.PubSubNotifications
 
-  def name(), do: "Food Delivery Trip"
-  def version(), do: "v1.0"
+  def name, do: "Food Delivery Trip"
+  def version, do: "v1.0"
 
-  def new() do
+  def new do
     Journey.new_graph(
       name(),
       version(),
