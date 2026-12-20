@@ -2,7 +2,9 @@ defmodule JourDashWeb.Live.Home.Index do
   @moduledoc false
   use JourDashWeb, :live_view
 
+  alias JourDash.Trip.Graph
   alias JourDashWeb.Live.Components
+  alias Journey.Insights.FlowAnalytics
 
   require Logger
 
@@ -27,7 +29,7 @@ defmodule JourDashWeb.Live.Home.Index do
   end
 
   defp load_quick_analytics(socket) do
-    graph = JourDash.Trip.Graph.new()
+    graph = Graph.new()
 
     trip_count_dropped_off =
       Journey.count_executions(graph_name: graph.name, filter_by: [{:dropped_off?, :eq, true}])
@@ -51,8 +53,8 @@ defmodule JourDashWeb.Live.Home.Index do
   end
 
   defp load_full_analytics(socket) do
-    graph = JourDash.Trip.Graph.new()
-    analytics_data = Journey.Insights.FlowAnalytics.flow_analytics(graph.name, graph.version)
+    graph = Graph.new()
+    analytics_data = FlowAnalytics.flow_analytics(graph.name, graph.version)
 
     nodes_map =
       analytics_data.node_stats.nodes
@@ -60,7 +62,7 @@ defmodule JourDashWeb.Live.Home.Index do
       |> Enum.into(%{})
 
     analytics_data = Map.put(analytics_data, :nodes_map, nodes_map)
-    analytics_text = Journey.Insights.FlowAnalytics.to_text(analytics_data)
+    analytics_text = FlowAnalytics.to_text(analytics_data)
 
     socket =
       socket
@@ -73,7 +75,7 @@ defmodule JourDashWeb.Live.Home.Index do
   defp load_trips(socket) do
     Logger.debug("Loading trips")
 
-    graph = JourDash.Trip.Graph.new()
+    graph = Graph.new()
 
     trips_in_progress =
       Journey.list_executions(
@@ -179,5 +181,5 @@ defmodule JourDashWeb.Live.Home.Index do
     :ok
   end
 
-  def drivers_available(), do: 5
+  def drivers_available, do: 5
 end
